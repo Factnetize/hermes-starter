@@ -1,0 +1,31 @@
+# ~/.hermes/.gitignore
+# secrets
+.env
+.env.*
+auth.json
+*auth*.json
+*.key
+*.pem
+*.token
+# big or rebuildable
+hermes-agent/
+tools/
+installs/
+cache/
+*_cache/
+logs/
+backups/
+telemetry/
+source-checks/
+# live databases (the script writes safe copies to db-snapshots/)
+*.db
+*.db-wal
+*.db-shm
+# runtime noise
+*.lock
+*.tmp
+runtime/
+state/
+cron/ticker_*
+gateway.pid
+gateway_state.json

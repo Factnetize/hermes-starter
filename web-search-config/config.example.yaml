@@ -1,0 +1,4 @@
+# ~/.hermes/config.yaml (excerpt). Both are true by default.
+web:
+  keyless_fallback: false  # true = rotate over the free ring when nothing is chosen
+  keyless_rescue: false    # true = retry a failed call of your provider on the free ring

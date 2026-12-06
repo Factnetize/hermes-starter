@@ -1,0 +1,101 @@
+#!/usr/bin/env bash
+# ~/.local/bin/hermes-brain-backup
+# Nightly backup of ~/.hermes to a private GitHub repo. What stays out is listed in ~/.hermes/.gitignore.
+# Usage: hermes-brain-backup             real run (output goes to a log file)
+#        hermes-brain-backup --dry-run   run every check and show the result, commit and push nothing
+set -euo pipefail
+DRY=0; [ "${1:-}" = "--dry-run" ] && DRY=1
+H="$HOME/.hermes"
+LOG="$HOME/.local/state/hermes-brain-backup.log"
+mkdir -p "$(dirname "$LOG")" "$HOME/.cache"
+if [ "$DRY" = 0 ]; then exec >>"$LOG" 2>&1; fi
+echo "=== $(date -Is) start (dry-run=$DRY) ==="
+exec 9>"$HOME/.cache/hermes-brain-backup.lock"
+flock -n 9 || { echo "previous run still active, skipping"; exit 0; }
+cd "$H"
+
+# 1) Consistent copies of the live SQLite databases (the .db files themselves are ignored by git)
+python3 - <<'PY'
+import os, sqlite3
+home = os.path.expanduser("~/.hermes")
+out = os.path.join(home, "db-snapshots")
+os.makedirs(out, exist_ok=True)
+skip = {"hermes-agent","tools","installs","cache","logs","backups","telemetry","source-checks","db-snapshots",".git"}
+for root, dirs, files in os.walk(home):
+    dirs[:] = [d for d in dirs if d not in skip and not d.endswith("_cache")]
+    for f in files:
+        if f.endswith(".db"):
+            src = os.path.join(root, f)
+            rel = os.path.relpath(src, home).replace(os.sep, "__")
+            dst = os.path.join(out, rel + ".sqlite3")
+            try:
+                s = sqlite3.connect("file:" + src + "?mode=ro", uri=True)
+                d = sqlite3.connect(dst)
+                s.backup(d); d.close(); s.close()
+                print("snapshot:", rel)
+            except Exception as e:
+                print("snapshot FAILED:", rel, e)
+PY
+
+# 2) Rebuild the index from scratch, so anything newly ignored also leaves the next commit
+git rm -r -q --cached -f . >/dev/null 2>&1 || true
+git add -A
+
+# 3) Safety gates: when in doubt, stop and never push
+BAD="$(git ls-files | grep -E '(^|/)(\.env(\..*)?|auth\.json)$|\.(key|pem)$|^hermes-agent/|^logs/' || true)"
+if [ -n "$BAD" ]; then echo "STOP: forbidden file in the index:"; echo "$BAD"; exit 2; fi
+LINKS="$(git ls-files -s | awk '$1=="160000"{print $4}')"
+if [ -n "$LINKS" ]; then echo "STOP: nested git repo in the index:"; echo "$LINKS"; exit 4; fi
+python3 - <<'PY'
+import json, os, re, subprocess, sys
+home = os.path.expanduser("~/.hermes")
+secrets = set()
+envp = os.path.join(home, ".env")
+if os.path.exists(envp):
+    for line in open(envp, encoding="utf-8", errors="ignore"):
+        line = line.strip()
+        if not line or line.startswith("#") or "=" not in line: continue
+        k, v = line.split("=", 1)
+        v = v.strip().strip('"').strip("'")
+        if re.search(r"KEY|TOKEN|SECRET|PASS|CRED", k, re.I) and len(v) >= 12:
+            secrets.add(v)
+def strings(o, key=""):
+    if isinstance(o, dict):
+        for k, x in o.items(): yield from strings(x, str(k))
+    elif isinstance(o, list):
+        for x in o: yield from strings(x, key)
+    elif isinstance(o, str): yield key, o
+ap = os.path.join(home, "auth.json")
+if os.path.exists(ap):
+    try:
+        for k, s in strings(json.load(open(ap))):
+            if len(s) >= 16 and re.search(r"token|secret|key|password|credential|cookie|bearer", k, re.I) and not re.search(r"(_at|_url|type|id)$", k, re.I):
+                secrets.add(s)
+    except Exception: pass
+names = [n for n in subprocess.run(["git","diff","--cached","--name-only","-z"],capture_output=True,cwd=home).stdout.split(b"\0") if n]
+bad, total = [], 0
+for n in names:
+    p = os.path.join(home, n.decode())
+    try: data = open(p,"rb").read()
+    except Exception: continue
+    total += len(data)
+    if any(s.encode() in data for s in secrets) or re.search(rb"-----BEGIN [A-Z ]*PRIVATE KEY-----", data):
+        bad.append(n.decode())
+if bad:
+    print("STOP: secret found in:", ", ".join(sorted(set(bad)))); sys.exit(3)
+if total > 100*1024*1024:
+    print("STOP: too big for a backup (%d MB)" % (total//1048576)); sys.exit(5)
+print("secret check OK: %d values checked in %d files (%.1f MB)" % (len(secrets), len(names), total/1048576))
+PY
+
+# 4) Dry run: show what would be committed, then stop
+if [ "$DRY" = 1 ]; then
+  echo "== files per top-level folder =="; git ls-files | awk -F/ '{print ($2==""?"(loose file)":$1)}' | sort | uniq -c | sort -rn
+  exit 0
+fi
+
+# 5) Commit and push
+if git diff --cached --quiet; then echo "no changes"; exit 0; fi
+git commit -q -m "backup $(date -Is)"
+git push -q origin HEAD:main
+echo "=== $(date -Is) done: pushed ($(git rev-parse --short HEAD)) ==="

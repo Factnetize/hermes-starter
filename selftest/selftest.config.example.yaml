@@ -1,0 +1,21 @@
+# Optional extras. selftest.py works without editing this file and creates it
+# from this example on the first run. Do not commit your own copy.
+hermes_home: ~/.hermes          # HERMES_HOME overrides this
+self_job_name: Selftest          # the cron job name of this test, skipped in the cron check
+min_uptime_minutes: 15           # skip the test right after boot
+
+# Hermes config.yaml values that must match (dotted keys)
+config_values:
+  # web.extract_backend: keenable
+
+# URLs that must answer with HTTP < 500
+urls:
+  # - https://your-site.example/
+
+# Local services: port: label
+ports:
+  # 8002: My MCP server (Docker)
+
+# Extra commands that must exit 0 (name: command)
+commands:
+  # python-env: ["/path/to/project/.venv/bin/python", "-c", "print('ok')"]
