@@ -1,0 +1,1157 @@
+<!-- wp:paragraph -->
+<p>Hermes Agent shows an error, and you want to know what it means. Paste the message in the box below, from Hermes Desktop, <code>hermes logs gateway</code> or <code>hermes cron status</code>. The list filters as you type. Every message has what it means, the fix, and its source.</p>
+<!-- /wp:paragraph -->
+
+<!-- hef:start hash=e7b317bb64d40041 -->
+<!-- wp:html -->
+<div id="hef-search">
+<label for="hef-q"><strong>Paste your error message</strong></label>
+<input id="hef-q" type="search" autocomplete="off" placeholder="e.g. Telegram bot token rejected">
+<p id="hef-count" aria-live="polite"></p>
+</div>
+<style>
+#hef-search{margin:0 0 2em}
+#hef-search label{display:block;margin:0 0 .4em}
+#hef-q{display:block;width:100%;box-sizing:border-box;font:inherit;font-size:max(16px,1em);line-height:1.5;color:inherit;background:transparent;border:1px solid color-mix(in srgb,currentColor 35%,transparent);border-radius:8px;padding:.7em .9em}
+#hef-q:focus{outline:2px solid color-mix(in srgb,currentColor 55%,transparent);outline-offset:1px}
+#hef-count{margin:.5em 0 0;font-size:max(16px,.9em)}
+.hef-item{border-left:2px solid color-mix(in srgb,currentColor 20%,transparent);padding-left:1em;margin:0 0 2em}
+.hef-item h3{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:max(16px,1em);line-height:1.45;word-break:break-word}
+.hef-area[hidden],.hef-item[hidden]{display:none!important}
+</style>
+<script>
+(function(){var box=document.getElementById('hef-q'),cnt=document.getElementById('hef-count');if(!box)return;
+var items=[].slice.call(document.querySelectorAll('.hef-item')),areas=[].slice.call(document.querySelectorAll('.hef-area'));
+function w(s){return s.toLowerCase().replace(/<[^>]*>/g,' ').match(/[a-z0-9_@.']{3,}/g)||[];}
+items.forEach(function(it){var h=it.querySelector('h3');it._h=w(h?h.textContent:'');it._s={};w(it.textContent).forEach(function(x){it._s[x]=1;});});
+function run(){var q=w(box.value),qs={},n=0;q.forEach(function(x){qs[x]=1;});
+items.forEach(function(it){var ok=true;if(q.length){var a=q.filter(function(x){return it._s[x];}).length/q.length;
+var b=it._h.length?it._h.filter(function(x){return qs[x];}).length/it._h.length:0;ok=Math.max(a,b)>=0.6;}
+it.hidden=!ok;if(ok)n++;});
+areas.forEach(function(ar){ar.hidden=!ar.querySelector('.hef-item:not([hidden])');});
+cnt.textContent=q.length?(n?n+' matching '+(n==1?'message':'messages'):'No match. Try a shorter piece of the message.'):items.length+' messages. Type or paste to filter.';}
+box.addEventListener('input',run);var p=new URLSearchParams(location.search).get('q');if(p)box.value=p;run();})();
+</script>
+<!-- /wp:html -->
+
+<!-- wp:group {"className":"hef-area"} -->
+<div class="wp-block-group hef-area"><!-- wp:heading -->
+<h2 class="wp-block-heading" id="area-telegram">Telegram</h2>
+<!-- /wp:heading -->
+
+<!-- wp:group {"className":"hef-item"} -->
+<div class="wp-block-group hef-item"><!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading" id="telegram-telegram-is-disabled-enable-it-then-res">Telegram is disabled. Enable it, then restart the gateway.</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p><strong>What it means:</strong> The platform is switched off, even if the token is still saved.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p><strong>Fix:</strong> Switch Telegram on with the toggle on the Messaging page, then run hermes gateway restart.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:code -->
+<pre class="wp-block-code"><code>hermes gateway restart</code></pre>
+<!-- /wp:code -->
+
+<!-- wp:paragraph {"className":"hef-source"} -->
+<p class="hef-source">Source: <a href="https://factnetize.com/2026/11/15/hermes-telegram-not-working-fix/#is-telegram-on">our guide, Hermes Telegram not working: every error message and its fix</a></p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"hef-item"} -->
+<div class="wp-block-group hef-item"><!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading" id="telegram-no-messaging-platforms-enabled">No messaging platforms enabled.</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p><strong>What it means:</strong> This is a line in the gateway log, followed by &quot;Gateway will continue running for cron job execution.&quot; The gateway runs, but no platform is on, so it only runs your scheduled jobs (if those do not run either, see Hermes cron not working).</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p><strong>Fix:</strong> Switch Telegram on and restart the gateway.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"hef-source"} -->
+<p class="hef-source">Source: <a href="https://factnetize.com/2026/11/15/hermes-telegram-not-working-fix/#is-telegram-on">our guide, Hermes Telegram not working: every error message and its fix</a></p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"hef-item"} -->
+<div class="wp-block-group hef-item"><!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading" id="telegram-missing-required-setup">Missing required setup</h3>
+<!-- /wp:heading -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading" id="telegram-missing-required-setup-alt">Platform setup is incomplete.</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p><strong>What it means:</strong> A required setting is empty.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p><strong>Fix:</strong> The first form names it, for example TELEGRAM_BOT_TOKEN. In the log the same problem reads &quot;No bot token configured&quot;. Enter the token on the Messaging page, or run hermes gateway setup in a terminal. Create with QR also works, but it creates a new bot.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:code -->
+<pre class="wp-block-code"><code>hermes gateway setup</code></pre>
+<!-- /wp:code -->
+
+<!-- wp:paragraph {"className":"hef-source"} -->
+<p class="hef-source">Source: <a href="https://factnetize.com/2026/11/15/hermes-telegram-not-working-fix/#is-the-token-saved">our guide, Hermes Telegram not working: every error message and its fix</a></p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"hef-item"} -->
+<div class="wp-block-group hef-item"><!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading" id="telegram-gateway-is-not-running-restart-the-gate">Gateway is not running. Restart the gateway to connect this platform.</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p><strong>What it means:</strong> The settings are fine, but the process that talks to Telegram is not there.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p><strong>Fix:</strong> Run hermes gateway status. Run hermes gateway start. Run hermes gateway install once. On Windows the gateway then starts when you log in.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:code -->
+<pre class="wp-block-code"><code>hermes gateway status
+hermes gateway start
+hermes gateway install</code></pre>
+<!-- /wp:code -->
+
+<!-- wp:paragraph {"className":"hef-source"} -->
+<p class="hef-source">Source: <a href="https://factnetize.com/2026/11/15/hermes-telegram-not-working-fix/#is-the-gateway-running">our guide, Hermes Telegram not working: every error message and its fix</a></p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"hef-item"} -->
+<div class="wp-block-group hef-item"><!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading" id="telegram-telegram-bot-token-rejected">Telegram bot token rejected</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p><strong>What it means:</strong> The full text ends with &quot;The token is invalid or was revoked — generate a new one with @BotFather and update TELEGRAM_BOT_TOKEN.&quot; Hermes does not retry this one.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p><strong>Fix:</strong> Send /revoke, then /token, to @BotFather. Run hermes gateway setup and paste the new token. Run hermes gateway restart.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:code -->
+<pre class="wp-block-code"><code>hermes gateway setup
+hermes gateway restart</code></pre>
+<!-- /wp:code -->
+
+<!-- wp:paragraph {"className":"hef-source"} -->
+<p class="hef-source">Source: <a href="https://factnetize.com/2026/11/15/hermes-telegram-not-working-fix/#did-telegram-accept">our guide, Hermes Telegram not working: every error message and its fix</a></p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"hef-item"} -->
+<div class="wp-block-group hef-item"><!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading" id="telegram-telegram-polling-could-not-recover-afte">Telegram polling could not recover after 5 retries (200s total wait)</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p><strong>What it means:</strong> Telegram lets one process at a time fetch the messages for a bot, and another session is polling with the same token.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p><strong>Fix:</strong> In Hermes&#x27;s words: &quot;The previous gateway session is still held open on Telegram&#x27;s servers, or another process is using the same bot token.&quot; Hermes retries in the background, so an old session of your own clears by itself.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"hef-source"} -->
+<p class="hef-source">Source: <a href="https://factnetize.com/2026/11/15/hermes-telegram-not-working-fix/#did-telegram-accept">our guide, Hermes Telegram not working: every error message and its fix</a></p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"hef-item"} -->
+<div class="wp-block-group hef-item"><!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading" id="telegram-telegram-bot-token-is-in-use-elsewhere">telegram bot token is in use elsewhere</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p><strong>What it means:</strong> This follows when the conflict does not clear.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p><strong>Fix:</strong> Hermes stops trying and says why: &quot;another process (another machine or a leftover gateway) kept polling it through 3 reconnects. Stop that poller, then run &#x27;hermes gateway restart&#x27;.&quot; Look for a second Hermes with the same token, for example on another PC or a server, and give each one its own bot.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"hef-source"} -->
+<p class="hef-source">Source: <a href="https://factnetize.com/2026/11/15/hermes-telegram-not-working-fix/#did-telegram-accept">our guide, Hermes Telegram not working: every error message and its fix</a></p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"hef-item"} -->
+<div class="wp-block-group hef-item"><!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading" id="telegram-telegram-startup-failed">Telegram startup failed</h3>
+<!-- /wp:heading -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading" id="telegram-telegram-startup-failed-alt">Telegram reconnect task wedged</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p><strong>What it means:</strong> Hermes marks both as retryable: it reconnects by itself.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p><strong>Fix:</strong> Check your internet connection.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"hef-source"} -->
+<p class="hef-source">Source: <a href="https://factnetize.com/2026/11/15/hermes-telegram-not-working-fix/#did-telegram-accept">our guide, Hermes Telegram not working: every error message and its fix</a></p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"hef-item"} -->
+<div class="wp-block-group hef-item"><!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading" id="telegram-setup-looks-complete-but-the-gateway-ha">Setup looks complete, but the gateway has not reported a connection yet. Restart the gateway.</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p><strong>What it means:</strong> This is what is left when all four questions pass on paper: Telegram is on, the token is saved, the gateway runs, yet it has reported neither a live connection nor an error.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p><strong>Fix:</strong> Run hermes gateway restart, then click Test again.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:code -->
+<pre class="wp-block-code"><code>hermes gateway restart</code></pre>
+<!-- /wp:code -->
+
+<!-- wp:paragraph {"className":"hef-source"} -->
+<p class="hef-source">Source: <a href="https://factnetize.com/2026/11/15/hermes-telegram-not-working-fix/#did-telegram-accept">our guide, Hermes Telegram not working: every error message and its fix</a></p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"hef-item"} -->
+<div class="wp-block-group hef-item"><!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading" id="telegram-telegram-is-connected-but-no-users-are">Telegram is connected, but no users are authorized yet</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p><strong>What it means:</strong> The bot works, but nobody may use it.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p><strong>Fix:</strong> Hermes shows this when no user ID is saved and nobody is paired. The message goes on: &quot;set TELEGRAM_ALLOWED_USERS, approve a pairing request, or enable pairing for new users.&quot; Pick one: Add your user ID. Message @userinfobot in Telegram; it replies with your number. Run hermes gateway setup and enter it. Approve the p…</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:code -->
+<pre class="wp-block-code"><code>hermes gateway setup
+hermes pairing approve telegram</code></pre>
+<!-- /wp:code -->
+
+<!-- wp:paragraph {"className":"hef-source"} -->
+<p class="hef-source">Source: <a href="https://factnetize.com/2026/11/15/hermes-telegram-not-working-fix/#who-may-talk">our guide, Hermes Telegram not working: every error message and its fix</a></p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"hef-item"} -->
+<div class="wp-block-group hef-item"><!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading" id="telegram-python-telegram-bot-not-installed">python-telegram-bot not installed</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p><strong>What it means:</strong> Hermes stopped this platform and does not retry: the cause needs you.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p><strong>Fix:</strong> Hermes gives no fix in this message. The source line below shows when it is raised.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"hef-source"} -->
+<p class="hef-source">Source: <a href="https://github.com/NousResearch/hermes-agent/blob/08479023/plugins/platforms/telegram/adapter.py#L2945" rel="nofollow">Hermes source code, plugins/platforms/telegram/adapter.py, line 2945</a> (code <code>missing_dependency</code>)</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"hef-area"} -->
+<div class="wp-block-group hef-area"><!-- wp:heading -->
+<h2 class="wp-block-heading" id="area-cron">Cron jobs</h2>
+<!-- /wp:heading -->
+
+<!-- wp:group {"className":"hef-item"} -->
+<div class="wp-block-group hef-item"><!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading" id="cron-no-scheduler-is-serving-profile-default-its">✗ No scheduler is serving profile &#x27;default&#x27; — its cron jobs will NOT fire</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p><strong>What it means:</strong> No gateway is ticking this profile.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p><strong>Fix:</strong> Start it with hermes gateway start. Run hermes gateway install once so it comes back at login; on Windows that creates a Scheduled Task. Our Hermes Telegram not working guide covers the gateway itself.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:code -->
+<pre class="wp-block-code"><code>hermes gateway start
+hermes gateway install</code></pre>
+<!-- /wp:code -->
+
+<!-- wp:paragraph {"className":"hef-source"} -->
+<p class="hef-source">Source: <a href="https://factnetize.com/2026/11/21/hermes-cron-not-working/#never-fires">our guide, Hermes cron not working: every message and its fix</a></p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"hef-item"} -->
+<div class="wp-block-group hef-item"><!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading" id="cron-next-run-time-is-overdue-passed-n-h-ago-but">⚠ Next run &lt;time&gt; is OVERDUE — passed &lt;N&gt;h ago but the job has not fired (is the scheduler running?)</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p><strong>What it means:</strong> A next run stuck in the past is the signature of a scheduler that stopped ticking.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p><strong>Fix:</strong> Hermes only calls it OVERDUE after 15 minutes, so this is a real gap. Run hermes gateway restart, or run the job now with hermes cron run &lt;job_id&gt;.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:code -->
+<pre class="wp-block-code"><code>hermes gateway restart
+hermes cron run &lt;job_id&gt;</code></pre>
+<!-- /wp:code -->
+
+<!-- wp:paragraph {"className":"hef-source"} -->
+<p class="hef-source">Source: <a href="https://factnetize.com/2026/11/21/hermes-cron-not-working/#never-fires">our guide, Hermes cron not working: every message and its fix</a></p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"hef-item"} -->
+<div class="wp-block-group hef-item"><!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading" id="cron-gateway-is-running-but-the-cron-ticker-has">⚠ Gateway is running but the cron ticker has not reported a heartbeat.</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p><strong>What it means:</strong> The gateway is up, but its ticker has not reported in.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p><strong>Fix:</strong> If the gateway just started, wait about 60 seconds and check again. If the heartbeat never appears, run hermes gateway restart.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:code -->
+<pre class="wp-block-code"><code>hermes gateway restart</code></pre>
+<!-- /wp:code -->
+
+<!-- wp:paragraph {"className":"hef-source"} -->
+<p class="hef-source">Source: <a href="https://factnetize.com/2026/11/21/hermes-cron-not-working/#never-fires">our guide, Hermes cron not working: every message and its fix</a></p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"hef-item"} -->
+<div class="wp-block-group hef-item"><!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading" id="cron-gateway-is-running-but-the-cron-ticker-look">⚠ Gateway is running but the cron ticker looks STALLED — no heartbeat for Ns (expected every ~60s).</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p><strong>What it means:</strong> The gateway process is alive, but its ticker has gone quiet.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p><strong>Fix:</strong> Jobs may not be firing. Run hermes gateway restart.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:code -->
+<pre class="wp-block-code"><code>hermes gateway restart</code></pre>
+<!-- /wp:code -->
+
+<!-- wp:paragraph {"className":"hef-source"} -->
+<p class="hef-source">Source: <a href="https://factnetize.com/2026/11/21/hermes-cron-not-working/#never-fires">our guide, Hermes cron not working: every message and its fix</a></p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"hef-item"} -->
+<div class="wp-block-group hef-item"><!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading" id="cron-gateway-is-running-stale-code-its-cron-tick">⚠ Gateway is running STALE code — its cron ticker yields every tick and fires NOTHING.</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p><strong>What it means:</strong> This follows a hermes update: the code changed under a running gateway, so the ticker gives up on every tick while it still looks healthy.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p><strong>Fix:</strong> Run hermes gateway restart to load the new code.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:code -->
+<pre class="wp-block-code"><code>hermes update
+hermes gateway restart</code></pre>
+<!-- /wp:code -->
+
+<!-- wp:paragraph {"className":"hef-source"} -->
+<p class="hef-source">Source: <a href="https://factnetize.com/2026/11/21/hermes-cron-not-working/#never-fires">our guide, Hermes cron not working: every message and its fix</a></p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"hef-item"} -->
+<div class="wp-block-group hef-item"><!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading" id="cron-gateway-and-cron-ticker-are-running-but-no">⚠ Gateway and cron ticker are running, but no tick has succeeded</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p><strong>What it means:</strong> The loop runs, and every tick fails.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p><strong>Fix:</strong> The next line shows the last tick error. With Permission denied, the file jobs.json may be owned by another user, for example after a root docker exec; give it back to the gateway user. With a file-descriptor error, restart the gateway.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"hef-source"} -->
+<p class="hef-source">Source: <a href="https://factnetize.com/2026/11/21/hermes-cron-not-working/#never-fires">our guide, Hermes cron not working: every message and its fix</a></p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"hef-item"} -->
+<div class="wp-block-group hef-item"><!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading" id="cron-cron-store-is-not-writable-scheduled-jobs-a">⚠ Cron store is NOT writable — scheduled jobs are being skipped</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p><strong>What it means:</strong> Hermes cannot write to its cron store in ~/.hermes/cron/, so it skips jobs rather than risk running them twice.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p><strong>Fix:</strong> The lines below name the path and the error. Free disk space, remount the drive read-write, or fix the folder permissions. No restart is needed: on the next tick, each job that stayed due fires once.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"hef-source"} -->
+<p class="hef-source">Source: <a href="https://factnetize.com/2026/11/21/hermes-cron-not-working/#never-fires">our guide, Hermes cron not working: every message and its fix</a></p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"hef-item"} -->
+<div class="wp-block-group hef-item"><!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading" id="cron-the-result-was-not-delivered-reason">⚠ The result was not delivered: &lt;reason&gt;</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p><strong>What it means:</strong> hermes cron list shows this line under the job, and its status is delivery_failed.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p><strong>Fix:</strong> The agent did its work, so it does not count toward the failure streak. Check the reason, then the target: hermes cron edit &lt;job_id&gt; --deliver &lt;target&gt; changes it.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:code -->
+<pre class="wp-block-code"><code>hermes cron list
+hermes cron edit &lt;job_id&gt; --deliver &lt;target&gt;</code></pre>
+<!-- /wp:code -->
+
+<!-- wp:paragraph {"className":"hef-source"} -->
+<p class="hef-source">Source: <a href="https://factnetize.com/2026/11/21/hermes-cron-not-working/#not-delivered">our guide, Hermes cron not working: every message and its fix</a></p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"hef-item"} -->
+<div class="wp-block-group hef-item"><!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading" id="cron-missed-scheduled-fire-at-time-the-messaging">⚠ missed scheduled fire at &lt;time&gt;: … The messaging gateway was unreachable.</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p><strong>What it means:</strong> The scheduled run could not be handed over.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p><strong>Fix:</strong> The message itself gives the fix: Run hermes gateway restart. Run hermes cron run &lt;job_id&gt; to run the job now.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:code -->
+<pre class="wp-block-code"><code>hermes gateway restart
+hermes cron run &lt;job_id&gt;</code></pre>
+<!-- /wp:code -->
+
+<!-- wp:paragraph {"className":"hef-source"} -->
+<p class="hef-source">Source: <a href="https://factnetize.com/2026/11/21/hermes-cron-not-working/#not-delivered">our guide, Hermes cron not working: every message and its fix</a></p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"hef-item"} -->
+<div class="wp-block-group hef-item"><!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading" id="cron-last-failure-at-time-reason-recovered-since">⚠ Last failure at &lt;time&gt;: &lt;reason&gt; — recovered since</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p><strong>What it means:</strong> Nothing to fix.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p><strong>Fix:</strong> The stamp stays after a later success, so you can see that the job failed once. &quot;Recovered since&quot; means the last run was fine.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"hef-source"} -->
+<p class="hef-source">Source: <a href="https://factnetize.com/2026/11/21/hermes-cron-not-working/#not-delivered">our guide, Hermes cron not working: every message and its fix</a></p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"hef-area"} -->
+<div class="wp-block-group hef-area"><!-- wp:heading -->
+<h2 class="wp-block-heading" id="area-gateway">Gateway</h2>
+<!-- /wp:heading -->
+
+<!-- wp:group {"className":"hef-item"} -->
+<div class="wp-block-group hef-item"><!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading" id="gateway-lock-cannot-be-taken-the-gateway-lock-di">&lt;…&gt; lock cannot be taken: the gateway lock directory &lt;…&gt; is not usable by this user (likely created by an elevated Hermes). To repair, &lt;…&gt;; the gateway retries on its own.</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p><strong>What it means:</strong> Hermes stopped this platform. It retries the connection by itself.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p><strong>Fix:</strong> The message itself says what to do.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"hef-source"} -->
+<p class="hef-source">Source: <a href="https://github.com/NousResearch/hermes-agent/blob/08479023/gateway/platforms/base.py#L2120" rel="nofollow">Hermes source code, gateway/platforms/base.py, line 2120</a> (code <code>lock_dir_unusable</code>)</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"hef-item"} -->
+<div class="wp-block-group hef-item"><!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading" id="gateway-relay-disabled-opted-out-recreate-the-in">Relay disabled (opted out — recreate the instance to re-enable)</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p><strong>What it means:</strong> Hermes stopped this platform and does not retry: the cause needs you.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p><strong>Fix:</strong> The message itself says what to do.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"hef-source"} -->
+<p class="hef-source">Source: <a href="https://github.com/NousResearch/hermes-agent/blob/08479023/gateway/relay/adapter_auth.py#L54" rel="nofollow">Hermes source code, gateway/relay/adapter_auth.py, line 54</a> (code <code>relay_disabled</code>)</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"hef-item"} -->
+<div class="wp-block-group hef-item"><!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading" id="gateway-bot-token-is-in-use-elsewhere-another-pr">&lt;…&gt; bot token is in use elsewhere: another process (another machine or a leftover gateway) kept polling it through &lt;…&gt; reconnects. Stop that poller, then run &#x27;hermes gateway restart&#x27;.</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p><strong>What it means:</strong> Hermes stopped this platform and does not retry: the cause needs you.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p><strong>Fix:</strong> The message itself says what to do.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"hef-source"} -->
+<p class="hef-source">Source: <a href="https://github.com/NousResearch/hermes-agent/blob/08479023/gateway/run_adapters_recovery.py#L196" rel="nofollow">Hermes source code, gateway/run_adapters_recovery.py, line 196</a> (code <code>token_in_use_elsewhere</code>)</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"hef-area"} -->
+<div class="wp-block-group hef-area"><!-- wp:heading -->
+<h2 class="wp-block-heading" id="area-whatsapp">WhatsApp</h2>
+<!-- /wp:heading -->
+
+<!-- wp:group {"className":"hef-item"} -->
+<div class="wp-block-group hef-item"><!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading" id="whatsapp-whatsapp-bridge-npm-install-failed-run">WhatsApp bridge npm install failed&lt;…&gt;. Run `hermes whatsapp`, then restart `hermes gateway`.</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p><strong>What it means:</strong> Hermes stopped this platform and does not retry: the cause needs you.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p><strong>Fix:</strong> The message itself says what to do; the commands it names:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:code -->
+<pre class="wp-block-code"><code>hermes whatsapp
+hermes gateway</code></pre>
+<!-- /wp:code -->
+
+<!-- wp:paragraph {"className":"hef-source"} -->
+<p class="hef-source">Source: <a href="https://github.com/NousResearch/hermes-agent/blob/08479023/plugins/platforms/whatsapp/adapter.py#L748" rel="nofollow">Hermes source code, plugins/platforms/whatsapp/adapter.py, line 748</a> (code <code>whatsapp_npm_install_failed</code>)</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"hef-item"} -->
+<div class="wp-block-group hef-item"><!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading" id="whatsapp-aiohttp-is-unavailable-the-whatsapp-bri">aiohttp is unavailable (&lt;…&gt;); the WhatsApp bridge client needs it. Run `hermes pm install --extra sms` (it ships aiohttp; `hermes pm repair` for a damaged install), then restart `hermes gateway`.</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p><strong>What it means:</strong> Hermes stopped this platform.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p><strong>Fix:</strong> The message itself says what to do; the commands it names:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:code -->
+<pre class="wp-block-code"><code>hermes pm install --extra sms
+hermes pm repair
+hermes gateway</code></pre>
+<!-- /wp:code -->
+
+<!-- wp:paragraph {"className":"hef-source"} -->
+<p class="hef-source">Source: <a href="https://github.com/NousResearch/hermes-agent/blob/08479023/plugins/platforms/whatsapp/adapter.py#L952" rel="nofollow">Hermes source code, plugins/platforms/whatsapp/adapter.py, line 952</a> (code <code>whatsapp_aiohttp_missing</code>)</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"hef-item"} -->
+<div class="wp-block-group hef-item"><!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading" id="whatsapp-port-is-already-served-by-a-whatsapp-br">Port &lt;…&gt; is already served by a WhatsApp bridge for a different session (&lt;…&gt;). Give this profile its own port via platforms.whatsapp.extra.bridge_port (one distinct bridge_port per profile); nothing on port &lt;…&gt; was stopped.</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p><strong>What it means:</strong> Hermes stopped this platform and does not retry: the cause needs you.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p><strong>Fix:</strong> The message itself says what to do.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"hef-source"} -->
+<p class="hef-source">Source: <a href="https://github.com/NousResearch/hermes-agent/blob/08479023/plugins/platforms/whatsapp/adapter.py#L1021" rel="nofollow">Hermes source code, plugins/platforms/whatsapp/adapter.py, line 1021</a> (code <code>whatsapp_bridge_foreign_session</code>)</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"hef-item"} -->
+<div class="wp-block-group hef-item"><!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading" id="whatsapp-set-platforms-whatsapp-extra-bridge-por">&lt;…&gt;. Set platforms.whatsapp.extra.bridge_port to a distinct free port; or stop the process holding it.</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p><strong>What it means:</strong> Hermes stopped this platform and does not retry: the cause needs you.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p><strong>Fix:</strong> The message itself says what to do.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"hef-source"} -->
+<p class="hef-source">Source: <a href="https://github.com/NousResearch/hermes-agent/blob/08479023/plugins/platforms/whatsapp/adapter.py#L987" rel="nofollow">Hermes source code, plugins/platforms/whatsapp/adapter.py, line 987</a> (code <code>whatsapp_bridge_conflict</code>)</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"hef-item"} -->
+<div class="wp-block-group hef-item"><!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading" id="whatsapp-port-is-held-by-a-process-that-did-not">Port &lt;…&gt; is held by a process that did not answer /health in time, so Hermes cannot tell whose WhatsApp bridge it is; nothing on port &lt;…&gt; was stopped. Stop that process, or give this profile its own port via platforms.whatsapp.extra.bridge_port.</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p><strong>What it means:</strong> Hermes stopped this platform. It retries the connection by itself.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p><strong>Fix:</strong> The message itself says what to do.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"hef-source"} -->
+<p class="hef-source">Source: <a href="https://github.com/NousResearch/hermes-agent/blob/08479023/plugins/platforms/whatsapp/adapter.py#L1084" rel="nofollow">Hermes source code, plugins/platforms/whatsapp/adapter.py, line 1084</a> (code <code>whatsapp_bridge_unresponsive</code>)</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"hef-item"} -->
+<div class="wp-block-group hef-item"><!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading" id="whatsapp-port-is-held-by-a-whatsapp-bridge-or-an">Port &lt;…&gt; is held by a WhatsApp bridge (or another process) that cannot prove this session&#x27;s token, most likely another profile&#x27;s bridge; nothing on port &lt;…&gt; was stopped. Give this profile its own port via platforms.whatsapp.extra.bridge_port (one distinct bridge_port per profile).</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p><strong>What it means:</strong> Hermes stopped this platform and does not retry: the cause needs you.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p><strong>Fix:</strong> The message itself says what to do.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"hef-source"} -->
+<p class="hef-source">Source: <a href="https://github.com/NousResearch/hermes-agent/blob/08479023/plugins/platforms/whatsapp/adapter.py#L1093" rel="nofollow">Hermes source code, plugins/platforms/whatsapp/adapter.py, line 1093</a> (code <code>whatsapp_bridge_foreign_session</code>)</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"hef-item"} -->
+<div class="wp-block-group hef-item"><!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading" id="whatsapp-port-is-still-held-by-pid-s-after-the-p">Port &lt;…&gt; is still held by PID(s) &lt;…&gt; after the previous bridge was stopped and &lt;…&gt;s of waiting; no new bridge was spawned. Stop the holder, or set platforms.whatsapp.extra.bridge_port to a free port.</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p><strong>What it means:</strong> Hermes stopped this platform. It retries the connection by itself.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p><strong>Fix:</strong> The message itself says what to do.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"hef-source"} -->
+<p class="hef-source">Source: <a href="https://github.com/NousResearch/hermes-agent/blob/08479023/plugins/platforms/whatsapp/adapter.py#L1121" rel="nofollow">Hermes source code, plugins/platforms/whatsapp/adapter.py, line 1121</a> (code <code>whatsapp_bridge_port_busy</code>)</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"hef-area"} -->
+<div class="wp-block-group hef-area"><!-- wp:heading -->
+<h2 class="wp-block-heading" id="area-discord">Discord</h2>
+<!-- /wp:heading -->
+
+<!-- wp:group {"className":"hef-item"} -->
+<div class="wp-block-group hef-item"><!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading" id="discord-discord-gateway-task-exited">Discord gateway task exited: &lt;…&gt;</h3>
+<!-- /wp:heading -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading" id="discord-discord-gateway-task-exited-alt">Discord gateway task exited without an exception</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p><strong>What it means:</strong> Hermes stopped this platform. It retries the connection by itself.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p><strong>Fix:</strong> Hermes gives no fix in this message. The source line below shows when it is raised.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"hef-source"} -->
+<p class="hef-source">Source: <a href="https://github.com/NousResearch/hermes-agent/blob/08479023/plugins/platforms/discord/adapter.py#L1396" rel="nofollow">Hermes source code, plugins/platforms/discord/adapter.py, line 1396</a> (code <code>discord_gateway_task_exited</code>)</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"hef-item"} -->
+<div class="wp-block-group hef-item"><!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading" id="discord-discord-py-not-installed">discord.py not installed</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p><strong>What it means:</strong> Hermes stopped this platform and does not retry: the cause needs you.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p><strong>Fix:</strong> Hermes gives no fix in this message. The source line below shows when it is raised.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"hef-source"} -->
+<p class="hef-source">Source: <a href="https://github.com/NousResearch/hermes-agent/blob/08479023/plugins/platforms/discord/adapter.py#L1412" rel="nofollow">Hermes source code, plugins/platforms/discord/adapter.py, line 1412</a> (code <code>missing_dependency</code>)</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"hef-item"} -->
+<div class="wp-block-group hef-item"><!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading" id="discord-no-bot-token-configured">No bot token configured</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p><strong>What it means:</strong> Hermes stopped this platform and does not retry: the cause needs you.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p><strong>Fix:</strong> Hermes gives no fix in this message. The source line below shows when it is raised.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"hef-source"} -->
+<p class="hef-source">Source: <a href="https://github.com/NousResearch/hermes-agent/blob/08479023/plugins/platforms/discord/adapter.py#L1418" rel="nofollow">Hermes source code, plugins/platforms/discord/adapter.py, line 1418</a> (code <code>missing_credentials</code>)</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"hef-item"} -->
+<div class="wp-block-group hef-item"><!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading" id="discord-timed-out-waiting-for-the-discord-gatewa">Timed out waiting for the Discord gateway to become ready</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p><strong>What it means:</strong> Hermes stopped this platform. It retries the connection by itself.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p><strong>Fix:</strong> Hermes gives no fix in this message. The source line below shows when it is raised.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"hef-source"} -->
+<p class="hef-source">Source: <a href="https://github.com/NousResearch/hermes-agent/blob/08479023/plugins/platforms/discord/adapter.py#L1585" rel="nofollow">Hermes source code, plugins/platforms/discord/adapter.py, line 1585</a> (code <code>discord_connect_timeout</code>)</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"hef-item"} -->
+<div class="wp-block-group hef-item"><!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading" id="discord-discord-gateway-websocket-health-check-f">Discord Gateway WebSocket health check failed: &lt;…&gt;</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p><strong>What it means:</strong> Hermes stopped this platform. It retries the connection by itself.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p><strong>Fix:</strong> The message itself says what to do.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"hef-source"} -->
+<p class="hef-source">Source: <a href="https://github.com/NousResearch/hermes-agent/blob/08479023/plugins/platforms/discord/adapter.py#L2007" rel="nofollow">Hermes source code, plugins/platforms/discord/adapter.py, line 2007</a> (code <code>discord_websocket_health_stale</code>)</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"hef-area"} -->
+<div class="wp-block-group hef-area"><!-- wp:heading -->
+<h2 class="wp-block-heading" id="area-photon">Photon</h2>
+<!-- /wp:heading -->
+
+<!-- wp:group {"className":"hef-item"} -->
+<div class="wp-block-group hef-item"><!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading" id="photon-httpx-not-installed">httpx not installed</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p><strong>What it means:</strong> Hermes stopped this platform and does not retry: the cause needs you.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p><strong>Fix:</strong> Hermes gives no fix in this message. The source line below shows when it is raised.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"hef-source"} -->
+<p class="hef-source">Source: <a href="https://github.com/NousResearch/hermes-agent/blob/08479023/plugins/platforms/photon/adapter.py#L767" rel="nofollow">Hermes source code, plugins/platforms/photon/adapter.py, line 767</a> (code <code>MISSING_DEP</code>)</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"hef-item"} -->
+<div class="wp-block-group hef-item"><!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading" id="photon-photon-project-id-and-photon-project-secr">PHOTON_PROJECT_ID and PHOTON_PROJECT_SECRET are required. Run: hermes photon setup</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p><strong>What it means:</strong> Hermes stopped this platform and does not retry: the cause needs you.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p><strong>Fix:</strong> The message itself says what to do.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"hef-source"} -->
+<p class="hef-source">Source: <a href="https://github.com/NousResearch/hermes-agent/blob/08479023/plugins/platforms/photon/adapter.py#L770" rel="nofollow">Hermes source code, plugins/platforms/photon/adapter.py, line 770</a> (code <code>MISSING_CREDENTIALS</code>)</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"hef-item"} -->
+<div class="wp-block-group hef-item"><!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading" id="photon-failed-to-start-photon-sidecar">failed to start Photon sidecar: &lt;…&gt;</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p><strong>What it means:</strong> Hermes stopped this platform. It retries the connection by itself.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p><strong>Fix:</strong> Hermes gives no fix in this message. The source line below shows when it is raised.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"hef-source"} -->
+<p class="hef-source">Source: <a href="https://github.com/NousResearch/hermes-agent/blob/08479023/plugins/platforms/photon/adapter.py#L786" rel="nofollow">Hermes source code, plugins/platforms/photon/adapter.py, line 786</a> (code <code>SIDECAR_FAILED</code>)</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"hef-item"} -->
+<div class="wp-block-group hef-item"><!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading" id="photon-photon-upstream-stream-degraded-state-deg">Photon upstream stream degraded (state=&lt;…&gt;, degradedForMs=&lt;…&gt;): &lt;…&gt;</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p><strong>What it means:</strong> Hermes stopped this platform. It retries the connection by itself.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p><strong>Fix:</strong> Hermes gives no fix in this message. The source line below shows when it is raised.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"hef-source"} -->
+<p class="hef-source">Source: <a href="https://github.com/NousResearch/hermes-agent/blob/08479023/plugins/platforms/photon/adapter.py#L902" rel="nofollow">Hermes source code, plugins/platforms/photon/adapter.py, line 902</a> (code <code>UPSTREAM_STREAM_DEGRADED</code>)</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"hef-item"} -->
+<div class="wp-block-group hef-item"><!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading" id="photon-photon-sidecar-exited-unexpectedly-code">Photon sidecar exited unexpectedly (code &lt;…&gt;)</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p><strong>What it means:</strong> Hermes stopped this platform. It retries the connection by itself.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p><strong>Fix:</strong> Hermes gives no fix in this message. The source line below shows when it is raised.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"hef-source"} -->
+<p class="hef-source">Source: <a href="https://github.com/NousResearch/hermes-agent/blob/08479023/plugins/platforms/photon/adapter.py#L1248" rel="nofollow">Hermes source code, plugins/platforms/photon/adapter.py, line 1248</a> (code <code>SIDECAR_CRASHED</code>)</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"hef-area"} -->
+<div class="wp-block-group hef-area"><!-- wp:heading -->
+<h2 class="wp-block-heading" id="area-api-server">API server</h2>
+<!-- /wp:heading -->
+
+<!-- wp:group {"className":"hef-item"} -->
+<div class="wp-block-group hef-item"><!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading" id="api-server-api-server-key-was-rejected-by-the-st">API_SERVER_KEY was rejected by the startup guard (missing, placeholder/too short, or strength unverifiable — see the error logged above). Generate a strong secret (e.g. `openssl rand -hex 32`), set API_SERVER_KEY, then `/platforms resume api_server`.</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p><strong>What it means:</strong> Hermes stopped this platform and does not retry: the cause needs you.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p><strong>Fix:</strong> The message itself says what to do; the commands it names:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:code -->
+<pre class="wp-block-code"><code>openssl rand -hex 32
+/platforms resume api_server</code></pre>
+<!-- /wp:code -->
+
+<!-- wp:paragraph {"className":"hef-source"} -->
+<p class="hef-source">Source: <a href="https://github.com/NousResearch/hermes-agent/blob/08479023/gateway/platforms/api_server.py#L3880" rel="nofollow">Hermes source code, gateway/platforms/api_server.py, line 3880</a> (code <code>api_server_key_invalid</code>)</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"hef-item"} -->
+<div class="wp-block-group hef-item"><!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading" id="api-server-port-already-in-use-set-platforms-api">Port &lt;…&gt; already in use. Set platforms.api_server.port in config.yaml to a different value, then `/platforms resume api_server`.</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p><strong>What it means:</strong> Hermes stopped this platform and does not retry: the cause needs you.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p><strong>Fix:</strong> The message itself says what to do; the commands it names:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:code -->
+<pre class="wp-block-code"><code>/platforms resume api_server</code></pre>
+<!-- /wp:code -->
+
+<!-- wp:paragraph {"className":"hef-source"} -->
+<p class="hef-source">Source: <a href="https://github.com/NousResearch/hermes-agent/blob/08479023/gateway/platforms/api_server.py#L3963" rel="nofollow">Hermes source code, gateway/platforms/api_server.py, line 3963</a> (code <code>api_server_port_in_use</code>)</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"hef-area"} -->
+<div class="wp-block-group hef-area"><!-- wp:heading -->
+<h2 class="wp-block-heading" id="area-slack">Slack</h2>
+<!-- /wp:heading -->
+
+<!-- wp:group {"className":"hef-item"} -->
+<div class="wp-block-group hef-item"><!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading" id="slack-slack-bolt-not-installed">slack-bolt not installed</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p><strong>What it means:</strong> Hermes stopped this platform and does not retry: the cause needs you.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p><strong>Fix:</strong> Hermes gives no fix in this message. The source line below shows when it is raised.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"hef-source"} -->
+<p class="hef-source">Source: <a href="https://github.com/NousResearch/hermes-agent/blob/08479023/plugins/platforms/slack/adapter.py#L1758" rel="nofollow">Hermes source code, plugins/platforms/slack/adapter.py, line 1758</a> (code <code>missing_dependency</code>)</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"hef-item"} -->
+<div class="wp-block-group hef-item"><!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading" id="slack-not-configured-use-hermes-gateway-setup-or">&lt;…&gt; not configured. Use `hermes gateway setup` or add it to your active profile&#x27;s ~/.hermes/.env file, then restart the gateway.</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p><strong>What it means:</strong> Hermes stopped this platform and does not retry: the cause needs you.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p><strong>Fix:</strong> The message itself says what to do; the commands it names:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:code -->
+<pre class="wp-block-code"><code>hermes gateway setup</code></pre>
+<!-- /wp:code -->
+
+<!-- wp:paragraph {"className":"hef-source"} -->
+<p class="hef-source">Source: <a href="https://github.com/NousResearch/hermes-agent/blob/08479023/plugins/platforms/slack/adapter.py#L1829" rel="nofollow">Hermes source code, plugins/platforms/slack/adapter.py, line 1829</a> (code <code>missing_{env_name.lower()}</code>)</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"hef-area"} -->
+<div class="wp-block-group hef-area"><!-- wp:heading -->
+<h2 class="wp-block-heading" id="area-a2a">A2A</h2>
+<!-- /wp:heading -->
+
+<!-- wp:group {"className":"hef-item"} -->
+<div class="wp-block-group hef-item"><!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading" id="a2a-a2a-bind-failed">A2A bind failed: &lt;…&gt;</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p><strong>What it means:</strong> Hermes stopped this platform. It retries the connection by itself.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p><strong>Fix:</strong> Hermes gives no fix in this message. The source line below shows when it is raised.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"hef-source"} -->
+<p class="hef-source">Source: <a href="https://github.com/NousResearch/hermes-agent/blob/08479023/plugins/platforms/a2a/adapter.py#L342" rel="nofollow">Hermes source code, plugins/platforms/a2a/adapter.py, line 342</a> (code <code>bind_failed</code>)</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"hef-area"} -->
+<div class="wp-block-group hef-area"><!-- wp:heading -->
+<h2 class="wp-block-heading" id="area-buzz">Buzz</h2>
+<!-- /wp:heading -->
+
+<!-- wp:group {"className":"hef-item"} -->
+<div class="wp-block-group hef-item"><!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading" id="buzz-buzz-websocket-transport-did-not-authentica">Buzz WebSocket transport did not authenticate (transport=websocket)</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p><strong>What it means:</strong> Hermes stopped this platform. It retries the connection by itself.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p><strong>Fix:</strong> Hermes gives no fix in this message. The source line below shows when it is raised.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"hef-source"} -->
+<p class="hef-source">Source: <a href="https://github.com/NousResearch/hermes-agent/blob/08479023/plugins/platforms/buzz/adapter.py#L689" rel="nofollow">Hermes source code, plugins/platforms/buzz/adapter.py, line 689</a> (code <code>ws_auth_failed</code>)</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"hef-area"} -->
+<div class="wp-block-group hef-area"><!-- wp:heading -->
+<h2 class="wp-block-heading" id="area-irc">IRC</h2>
+<!-- /wp:heading -->
+
+<!-- wp:group {"className":"hef-item"} -->
+<div class="wp-block-group hef-item"><!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading" id="irc-irc-connection-closed-unexpectedly">IRC connection closed unexpectedly</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p><strong>What it means:</strong> Hermes stopped this platform. It retries the connection by itself.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p><strong>Fix:</strong> Hermes gives no fix in this message. The source line below shows when it is raised.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"hef-source"} -->
+<p class="hef-source">Source: <a href="https://github.com/NousResearch/hermes-agent/blob/08479023/plugins/platforms/irc/adapter.py#L272" rel="nofollow">Hermes source code, plugins/platforms/irc/adapter.py, line 272</a> (code <code>connection_lost</code>)</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"hef-area"} -->
+<div class="wp-block-group hef-area"><!-- wp:heading -->
+<h2 class="wp-block-heading" id="area-mattermost">Mattermost</h2>
+<!-- /wp:heading -->
+
+<!-- wp:group {"className":"hef-item"} -->
+<div class="wp-block-group hef-item"><!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading" id="mattermost-mattermost-websocket-authentication-r">Mattermost WebSocket authentication rejected (HTTP &lt;…&gt;). The bot token is invalid, revoked, or lacks permission — check MATTERMOST_TOKEN and the bot account in the System Console.</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p><strong>What it means:</strong> Hermes stopped this platform and does not retry: the cause needs you.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p><strong>Fix:</strong> The message itself says what to do.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"hef-source"} -->
+<p class="hef-source">Source: <a href="https://github.com/NousResearch/hermes-agent/blob/08479023/plugins/platforms/mattermost/adapter.py#L493" rel="nofollow">Hermes source code, plugins/platforms/mattermost/adapter.py, line 493</a> (code <code>mattermost_auth_error</code>)</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"hef-area"} -->
+<div class="wp-block-group hef-area"><!-- wp:heading -->
+<h2 class="wp-block-heading" id="area-messaging">Messaging page test</h2>
+<!-- /wp:heading -->
+
+<!-- wp:group {"className":"hef-item"} -->
+<div class="wp-block-group hef-item"><!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading" id="messaging-is-disabled-enable-it-then-restart-the">&lt;…&gt; is disabled. Enable it, then restart the gateway.</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p><strong>What it means:</strong> This is the result of the Test button on the Messaging page.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p><strong>Fix:</strong> The message itself says what to do.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"hef-source"} -->
+<p class="hef-source">Source: <a href="https://github.com/NousResearch/hermes-agent/blob/08479023/hermes_cli/web_routers/messaging.py#L1369" rel="nofollow">Hermes source code, hermes_cli/web_routers/messaging.py, line 1369</a></p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"hef-area"} -->
+<div class="wp-block-group hef-area"><!-- wp:heading -->
+<h2 class="wp-block-heading" id="area-teams">Microsoft Teams</h2>
+<!-- /wp:heading -->
+
+<!-- wp:group {"className":"hef-item"} -->
+<div class="wp-block-group hef-item"><!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading" id="teams-teams-connection-failed">Teams connection failed: &lt;…&gt;</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p><strong>What it means:</strong> Hermes stopped this platform. It retries the connection by itself.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p><strong>Fix:</strong> Hermes gives no fix in this message. The source line below shows when it is raised.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"hef-source"} -->
+<p class="hef-source">Source: <a href="https://github.com/NousResearch/hermes-agent/blob/08479023/plugins/platforms/teams/adapter.py#L457" rel="nofollow">Hermes source code, plugins/platforms/teams/adapter.py, line 457</a> (code <code>CONNECT_FAILED</code>)</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group -->
+<!-- hef:end -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading" id="where-the-messages-come-from">Where the messages come from</h2>
+<!-- /wp:heading -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li><strong>Telegram and cron.</strong> These come from our guides <a href="https://factnetize.com/2026/11/15/hermes-telegram-not-working-fix/">Hermes Telegram not working</a> and <a href="https://factnetize.com/2026/11/21/hermes-cron-not-working/">Hermes cron not working</a>, each with the fix that goes with it.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><strong>Other platforms.</strong> The fatal errors Hermes raises in its gateway, for Discord, WhatsApp, Slack, Teams and more, are quoted word for word from the Hermes source code, with a link to the line where Hermes raises them.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><strong>Kept current.</strong> A script reads the Hermes source again and rebuilds the list, so new messages show up here without waiting for a new article.</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:paragraph -->
+<p>Missing a message? <a href="https://github.com/Factnetize/hermes-starter/issues/new?title=Error%20Finder%3A%20missing%20message">Tell us which one you see</a>, with your Hermes version. The tool is also part of our free <a href="https://github.com/Factnetize/hermes-starter">hermes-starter repo</a> on GitHub.</p>
+<!-- /wp:paragraph -->
