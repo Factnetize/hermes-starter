@@ -4,11 +4,11 @@ Tested commands, configs and checklists for running Hermes Agent, collected from
 
 Not affiliated with Nous Research.
 
-**New: [Error Finder](https://factnetize.com/hermes-error-finder/)**: paste a Hermes error message and get what it means and the fix.
+**New: [Error Finder](https://factnetize.github.io/hermes-starter/error-finder/)**: paste a Hermes error message and get what it means and the fix.
 
 | Folder | What it gives you | Guide |
 |---|---|---|
-| `error-finder/` | Paste an error message, get its meaning and fix (51 messages from the Hermes source) | [Open it online](https://factnetize.com/hermes-error-finder/) |
+| `error-finder/` | Paste an error message, get its meaning and fix (51 messages from the Hermes source) | [Open it online](https://factnetize.github.io/hermes-starter/error-finder/) |
 | `cron-patterns/` | Scheduled jobs that keep running, plus every cron message and its fix | [Hermes cron not working](https://factnetize.com/2026/11/21/hermes-cron-not-working/), [Why your cron jobs fail](https://factnetize.com/2026/10/19/fix-hermes-cron-jobs/) |
 | `selftest/` | A daily health check for your setup: config, URLs, ports, cron failures; silent when green | guide follows |
 | `telegram-gateway/` | Telegram setup and every Telegram error and its fix | [Telegram setup](https://factnetize.com/2026/09/15/set-up-the-hermes-telegram-gateway/), [Telegram not working](https://factnetize.com/2026/11/15/hermes-telegram-not-working-fix/) |
