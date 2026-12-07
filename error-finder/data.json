@@ -8,7 +8,7 @@
   "commands": [
    "hermes gateway restart"
   ],
-  "link": "https://factnetize.com/2026/11/15/hermes-telegram-not-working-fix/?utm_source=github&utm_medium=error-finder&utm_campaign=hermes-starter#is-telegram-on",
+  "link": "https://factnetize.com/2026/11/15/hermes-telegram-not-working-fix/#is-telegram-on",
   "source": "article"
  },
  {
@@ -18,7 +18,7 @@
   "area": "telegram",
   "meaning": "This is a line in the gateway log, followed by \"Gateway will continue running for cron job execution.\" The gateway runs, but no platform is on, so it only runs your scheduled jobs (if those do not run either, see Hermes cron not working).",
   "commands": [],
-  "link": "https://factnetize.com/2026/11/15/hermes-telegram-not-working-fix/?utm_source=github&utm_medium=error-finder&utm_campaign=hermes-starter#is-telegram-on",
+  "link": "https://factnetize.com/2026/11/15/hermes-telegram-not-working-fix/#is-telegram-on",
   "source": "article"
  },
  {
@@ -31,7 +31,7 @@
   "commands": [
    "hermes gateway setup"
   ],
-  "link": "https://factnetize.com/2026/11/15/hermes-telegram-not-working-fix/?utm_source=github&utm_medium=error-finder&utm_campaign=hermes-starter#is-the-token-saved",
+  "link": "https://factnetize.com/2026/11/15/hermes-telegram-not-working-fix/#is-the-token-saved",
   "source": "article"
  },
  {
@@ -45,7 +45,7 @@
    "hermes gateway start",
    "hermes gateway install"
   ],
-  "link": "https://factnetize.com/2026/11/15/hermes-telegram-not-working-fix/?utm_source=github&utm_medium=error-finder&utm_campaign=hermes-starter#is-the-gateway-running",
+  "link": "https://factnetize.com/2026/11/15/hermes-telegram-not-working-fix/#is-the-gateway-running",
   "source": "article"
  },
  {
@@ -58,7 +58,7 @@
    "hermes gateway setup",
    "hermes gateway restart"
   ],
-  "link": "https://factnetize.com/2026/11/15/hermes-telegram-not-working-fix/?utm_source=github&utm_medium=error-finder&utm_campaign=hermes-starter#did-telegram-accept",
+  "link": "https://factnetize.com/2026/11/15/hermes-telegram-not-working-fix/#did-telegram-accept",
   "source": "article"
  },
  {
@@ -68,7 +68,7 @@
   "area": "telegram",
   "meaning": "Telegram lets one process at a time fetch the messages for a bot, and another session is polling with the same token.",
   "commands": [],
-  "link": "https://factnetize.com/2026/11/15/hermes-telegram-not-working-fix/?utm_source=github&utm_medium=error-finder&utm_campaign=hermes-starter#did-telegram-accept",
+  "link": "https://factnetize.com/2026/11/15/hermes-telegram-not-working-fix/#did-telegram-accept",
   "source": "article"
  },
  {
@@ -78,7 +78,7 @@
   "area": "telegram",
   "meaning": "This follows when the conflict does not clear.",
   "commands": [],
-  "link": "https://factnetize.com/2026/11/15/hermes-telegram-not-working-fix/?utm_source=github&utm_medium=error-finder&utm_campaign=hermes-starter#did-telegram-accept",
+  "link": "https://factnetize.com/2026/11/15/hermes-telegram-not-working-fix/#did-telegram-accept",
   "source": "article"
  },
  {
@@ -89,7 +89,7 @@
   "area": "telegram",
   "meaning": "Hermes marks both as retryable: it reconnects by itself.",
   "commands": [],
-  "link": "https://factnetize.com/2026/11/15/hermes-telegram-not-working-fix/?utm_source=github&utm_medium=error-finder&utm_campaign=hermes-starter#did-telegram-accept",
+  "link": "https://factnetize.com/2026/11/15/hermes-telegram-not-working-fix/#did-telegram-accept",
   "source": "article"
  },
  {
@@ -101,7 +101,7 @@
   "commands": [
    "hermes gateway restart"
   ],
-  "link": "https://factnetize.com/2026/11/15/hermes-telegram-not-working-fix/?utm_source=github&utm_medium=error-finder&utm_campaign=hermes-starter#did-telegram-accept",
+  "link": "https://factnetize.com/2026/11/15/hermes-telegram-not-working-fix/#did-telegram-accept",
   "source": "article"
  },
  {
@@ -114,7 +114,7 @@
    "hermes gateway setup",
    "hermes pairing approve telegram"
   ],
-  "link": "https://factnetize.com/2026/11/15/hermes-telegram-not-working-fix/?utm_source=github&utm_medium=error-finder&utm_campaign=hermes-starter#who-may-talk",
+  "link": "https://factnetize.com/2026/11/15/hermes-telegram-not-working-fix/#who-may-talk",
   "source": "article"
  },
  {
@@ -127,7 +127,7 @@
    "hermes gateway start",
    "hermes gateway install"
   ],
-  "link": "https://factnetize.com/2026/11/21/hermes-cron-not-working/?utm_source=github&utm_medium=error-finder&utm_campaign=hermes-starter#never-fires",
+  "link": "https://factnetize.com/2026/11/21/hermes-cron-not-working/#never-fires",
   "source": "article"
  },
  {
@@ -140,7 +140,7 @@
    "hermes gateway restart",
    "hermes cron run <job_id>"
   ],
-  "link": "https://factnetize.com/2026/11/21/hermes-cron-not-working/?utm_source=github&utm_medium=error-finder&utm_campaign=hermes-starter#never-fires",
+  "link": "https://factnetize.com/2026/11/21/hermes-cron-not-working/#never-fires",
   "source": "article"
  },
  {
@@ -152,7 +152,7 @@
   "commands": [
    "hermes gateway restart"
   ],
-  "link": "https://factnetize.com/2026/11/21/hermes-cron-not-working/?utm_source=github&utm_medium=error-finder&utm_campaign=hermes-starter#never-fires",
+  "link": "https://factnetize.com/2026/11/21/hermes-cron-not-working/#never-fires",
   "source": "article"
  },
  {
@@ -164,7 +164,7 @@
   "commands": [
    "hermes gateway restart"
   ],
-  "link": "https://factnetize.com/2026/11/21/hermes-cron-not-working/?utm_source=github&utm_medium=error-finder&utm_campaign=hermes-starter#never-fires",
+  "link": "https://factnetize.com/2026/11/21/hermes-cron-not-working/#never-fires",
   "source": "article"
  },
  {
@@ -177,7 +177,7 @@
    "hermes update",
    "hermes gateway restart"
   ],
-  "link": "https://factnetize.com/2026/11/21/hermes-cron-not-working/?utm_source=github&utm_medium=error-finder&utm_campaign=hermes-starter#never-fires",
+  "link": "https://factnetize.com/2026/11/21/hermes-cron-not-working/#never-fires",
   "source": "article"
  },
  {
@@ -187,7 +187,7 @@
   "area": "cron",
   "meaning": "The loop runs, and every tick fails.",
   "commands": [],
-  "link": "https://factnetize.com/2026/11/21/hermes-cron-not-working/?utm_source=github&utm_medium=error-finder&utm_campaign=hermes-starter#never-fires",
+  "link": "https://factnetize.com/2026/11/21/hermes-cron-not-working/#never-fires",
   "source": "article"
  },
  {
@@ -197,7 +197,7 @@
   "area": "cron",
   "meaning": "Hermes cannot write to its cron store in ~/.hermes/cron/, so it skips jobs rather than risk running them twice.",
   "commands": [],
-  "link": "https://factnetize.com/2026/11/21/hermes-cron-not-working/?utm_source=github&utm_medium=error-finder&utm_campaign=hermes-starter#never-fires",
+  "link": "https://factnetize.com/2026/11/21/hermes-cron-not-working/#never-fires",
   "source": "article"
  },
  {
@@ -210,7 +210,7 @@
    "hermes cron list",
    "hermes cron edit <job_id> --deliver <target>"
   ],
-  "link": "https://factnetize.com/2026/11/21/hermes-cron-not-working/?utm_source=github&utm_medium=error-finder&utm_campaign=hermes-starter#not-delivered",
+  "link": "https://factnetize.com/2026/11/21/hermes-cron-not-working/#not-delivered",
   "source": "article"
  },
  {
@@ -223,7 +223,7 @@
    "hermes gateway restart",
    "hermes cron run <job_id>"
   ],
-  "link": "https://factnetize.com/2026/11/21/hermes-cron-not-working/?utm_source=github&utm_medium=error-finder&utm_campaign=hermes-starter#not-delivered",
+  "link": "https://factnetize.com/2026/11/21/hermes-cron-not-working/#not-delivered",
   "source": "article"
  },
  {
@@ -233,7 +233,7 @@
   "area": "cron",
   "meaning": "Nothing to fix.",
   "commands": [],
-  "link": "https://factnetize.com/2026/11/21/hermes-cron-not-working/?utm_source=github&utm_medium=error-finder&utm_campaign=hermes-starter#not-delivered",
+  "link": "https://factnetize.com/2026/11/21/hermes-cron-not-working/#not-delivered",
   "source": "article"
  },
  {
