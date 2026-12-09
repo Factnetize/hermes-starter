@@ -21,6 +21,9 @@ Not affiliated with Nous Research.
 | `file-based-flow/` | img-flow: a file-based image flow with a ceiling and a yes/no gate | [File-based agent flow](https://factnetize.com/2026/11/17/file-based-agent-flow-hermes/) |
 | `checklists/` | One monthly health checklist for all of the above | all guides |
 
+## Troubleshooting
+An error message you cannot place? Paste it into the [Error Finder](https://factnetize.com/hermes-error-finder/): it gives the meaning and the fix for every message in our guides and the Hermes source.
+
 ## How to use it
 1. Install Hermes Agent.
 2. Clone this repo.

@@ -5,6 +5,8 @@ Make Hermes scheduled jobs keep running, and find the fix when one does not.
 Guides: [Why your Hermes cron jobs fail](https://factnetize.com/2026/10/19/fix-hermes-cron-jobs/) and [Hermes cron not working](https://factnetize.com/2026/11/21/hermes-cron-not-working/).
 Tested on: Hermes Agent v0.23.x (messages quoted from the Hermes source on 21 Nov 2026).
 
+Got an error message you cannot place? Paste it into the [Error Finder](https://factnetize.com/hermes-error-finder/) for the meaning and the fix.
+
 ## Check that the scheduler runs
 1. Run `hermes cron status`.
 2. Look for `✓ Gateway is running — cron jobs will fire automatically`.

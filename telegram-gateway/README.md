@@ -5,6 +5,8 @@ Put your Hermes agent on your phone with a private Telegram bot.
 Guides: [Hermes Telegram setup](https://factnetize.com/2026/09/15/set-up-the-hermes-telegram-gateway/) and [Hermes Telegram not working](https://factnetize.com/2026/11/15/hermes-telegram-not-working-fix/).
 Tested on: Hermes Agent v0.23.x.
 
+Got an error message you cannot place? Paste it into the [Error Finder](https://factnetize.com/hermes-error-finder/) for the meaning and the fix.
+
 ## Fast route
 1. Open Messaging → Telegram in Hermes Desktop.
 2. Click Create with QR.
