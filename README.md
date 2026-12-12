@@ -31,7 +31,7 @@ An error message you cannot place? Paste it into the [Error Finder](https://fact
 4. Follow the README in that folder, one step at a time.
 
 ## Versions
-The commands were checked against Hermes Agent v0.23.x (November 2026). Each folder notes the version it was tested on. Open an issue if something changed in a newer release.
+The commands were written against Hermes Agent v0.23.x (November 2026). On 11 December 2026 every command name in this repo was checked against the Hermes Agent 1.0.0 source, and they still exist. Each folder notes the version it was tested on. Open an issue if something changed in a newer release.
 
 ## Contributing
 Issues and pull requests are welcome. Say which Hermes version and operating system you tested on.
